@@ -10,6 +10,7 @@ import '../../core/theme/theme_provider.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/services/auth_service.dart';
 import '../../core/services/storage_service.dart';
+import '../admission/models/upload_file.dart';
 import '../auth/login_screen.dart';
 import 'fullscreen_image_screen.dart';
 
@@ -190,7 +191,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
           });
           
           try {
-            final url = await StorageService().uploadImage(_profileImage!);
+            final bytes = await croppedFile.readAsBytes();
+            final uploadFile = UploadFile(
+              name: croppedFile.path.split('/').last,
+              bytes: bytes,
+            );
+            final url = await StorageService().uploadImage(uploadFile);
             await _authService.updateProfilePicture(url);
             if (mounted) {
               setState(() {
