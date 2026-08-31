@@ -77,7 +77,6 @@ class _SecureVideoPlayerScreenState extends State<SecureVideoPlayerScreen>
 
   // ─── AdMob - Warrior's Rest (Pre-Roll) ──────────────────────────────────
   NativeAd? _nativeAd;
-  bool _isAdLoaded = false;
   bool _isAdBreakActive = false;
   bool _adBreakFinished = false; // Indicates the pre-roll phase is over
   bool _isVideoAllowedToPlay = false; // True when ad finishes or fails
@@ -144,7 +143,6 @@ class _SecureVideoPlayerScreenState extends State<SecureVideoPlayerScreen>
           debugPrint('AdMob: Native Ad Loaded Successfully!');
           if (mounted && !_adBreakFinished) {
             setState(() {
-              _isAdLoaded = true;
               _isAdBreakActive = true;
             });
             // Show ad for 5 seconds then play video
@@ -174,10 +172,6 @@ class _SecureVideoPlayerScreenState extends State<SecureVideoPlayerScreen>
   // ════════════════════════════════════════════════════════════════════════
   //  التهيئة: تحديد حالة Online/Offline وتحميل المشغّل
   // ════════════════════════════════════════════════════════════════════════
-
-  Future<void> _initialize() async {
-    // Moved to _startPreRollFlow
-  }
 
   Future<void> _initPlayer(bool useOffline) async {
     try {
@@ -588,7 +582,7 @@ class _SecureVideoPlayerScreenState extends State<SecureVideoPlayerScreen>
         if (_isAdBreakActive && _nativeAd != null)
           Positioned.fill(
             child: Container(
-              color: Colors.black.withOpacity(0.6),
+              color: Colors.black.withValues(alpha: 0.6),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 8.0, sigmaY: 8.0),
                 child: Center(
@@ -603,7 +597,7 @@ class _SecureVideoPlayerScreenState extends State<SecureVideoPlayerScreen>
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.5),
+                          color: Colors.black.withValues(alpha: 0.5),
                           blurRadius: 20,
                           spreadRadius: 2,
                         ),

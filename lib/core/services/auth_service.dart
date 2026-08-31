@@ -58,6 +58,7 @@ class AuthService {
           'uid': userCredential.user!.uid,
           'name': name.trim(),
           'email': email.trim().toLowerCase(),
+          'role': 'student',
           'createdAt': FieldValue.serverTimestamp(),
         });
       } catch (firestoreError) {
@@ -97,6 +98,7 @@ class AuthService {
               'uid': user.uid,
               'name': user.displayName ?? 'Student',
               'email': user.email?.toLowerCase() ?? '',
+              'role': 'student',
               'createdAt': FieldValue.serverTimestamp(),
             });
           }
@@ -129,6 +131,92 @@ class AuthService {
       return doc.data();
     } catch (e) {
       return null;
+    }
+  }
+
+  // Update user profile data
+  Future<void> updateUserProfile({
+    required String name,
+    String? phone,
+    String? university,
+    String? college,
+    String? major,
+    String? bio,
+  }) async {
+    final user = _auth.currentUser;
+    if (user == null) throw Exception('No user currently logged in');
+
+    // Update display name in Firebase Auth
+    if (name.trim().isNotEmpty) {
+      await user.updateDisplayName(name.trim());
+    }
+
+    // Update data in Firestore
+    final Map<String, dynamic> data = {
+      'name': name.trim(),
+      'updatedAt': FieldValue.serverTimestamp(),
+    };
+    if (phone != null) data['phone'] = phone.trim();
+    if (university != null) data['university'] = university.trim();
+    if (college != null) data['college'] = college.trim();
+    if (major != null) data['major'] = major.trim();
+    if (bio != null) data['bio'] = bio.trim();
+
+    await _firestore
+        .collection('users')
+        .doc(user.uid)
+        .set(data, SetOptions(merge: true));
+  }
+
+  // Update user profile picture
+  Future<void> updateProfilePicture(String photoUrl) async {
+    final user = _auth.currentUser;
+    if (user == null) throw Exception('No user currently logged in');
+
+    await user.updatePhotoURL(photoUrl);
+    await _firestore.collection('users').doc(user.uid).set(
+      {
+        'photoUrl': photoUrl,
+        'updatedAt': FieldValue.serverTimestamp(),
+      },
+      SetOptions(merge: true),
+    );
+  }
+
+  // Send password reset email
+  Future<void> sendPasswordResetEmail(String email) async {
+    await _auth.sendPasswordResetEmail(email: email.trim());
+  }
+
+  // Update password with re-authentication
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    final user = _auth.currentUser;
+    if (user == null) throw Exception('No user currently logged in');
+    
+    // Re-authenticate user
+    if (user.email != null) {
+      final credential = EmailAuthProvider.credential(
+        email: user.email!,
+        password: currentPassword,
+      );
+      await user.reauthenticateWithCredential(credential);
+    }
+    
+    // Update password
+    await user.updatePassword(newPassword);
+  }
+
+  // Update FCM Token for push notifications
+  Future<void> updateFCMToken(String token) async {
+    final user = _auth.currentUser;
+    if (user != null) {
+      await _firestore.collection('users').doc(user.uid).set(
+        {'fcmToken': token},
+        SetOptions(merge: true),
+      );
     }
   }
 }

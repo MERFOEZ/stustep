@@ -8,6 +8,8 @@ import 'firebase_options.dart';
 import 'core/theme/theme_provider.dart';
 import 'core/theme/app_theme.dart';
 import 'features/splash/splash_screen.dart';
+import 'core/services/notification_service.dart';
+import 'core/services/presence_service.dart';
 
 
 void main() async {
@@ -15,6 +17,10 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  
+  // Initialize Push Notifications
+  await NotificationService().init();
+
   await MobileAds.instance.initialize();
   await EasyLocalization.ensureInitialized();
   try {
@@ -39,8 +45,36 @@ void main() async {
   );
 }
 
-class StuStepApp extends StatelessWidget {
+class StuStepApp extends StatefulWidget {
   const StuStepApp({super.key});
+
+  @override
+  State<StuStepApp> createState() => _StuStepAppState();
+}
+
+class _StuStepAppState extends State<StuStepApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    // Set online on startup
+    PresenceService().setOnlineStatus(true);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      PresenceService().setOnlineStatus(true);
+    } else if (state == AppLifecycleState.paused || state == AppLifecycleState.detached) {
+      PresenceService().setOnlineStatus(false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
