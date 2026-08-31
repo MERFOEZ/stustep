@@ -61,6 +61,14 @@ dependencies:
   google_mobile_ads: ^9.1.0
   connectivity_plus: ^7.3.1
   url_launcher: ^6.3.1
+  image_cropper: ^12.2.1
+  firebase_messaging: ^16.5.0
+  flutter_local_notifications: ^22.3.0
+  swipe_to: ^1.0.6
+  record: ^6.2.1
+  audioplayers: ^6.7.1
+  permission_handler: 11.3.1
+  scrollable_positioned_list: ^0.3.8
 
 dev_dependencies:
   flutter_test:

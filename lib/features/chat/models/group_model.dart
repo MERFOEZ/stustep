@@ -8,6 +8,7 @@ class GroupModel {
   final String lastMessage;
   final Timestamp lastMessageTime;
   final String? description;
+  final List<String> typingUsers;
 
   GroupModel({
     required this.id,
@@ -17,6 +18,7 @@ class GroupModel {
     required this.lastMessage,
     required this.lastMessageTime,
     this.description,
+    this.typingUsers = const [],
   });
 
   factory GroupModel.fromFirestore(DocumentSnapshot doc) {
@@ -31,6 +33,7 @@ class GroupModel {
           ? data['lastMessageTime'] as Timestamp
           : Timestamp.now(),
       description: data['description'],
+      typingUsers: List<String>.from(data['typingUsers'] ?? []),
     );
   }
 
@@ -42,6 +45,7 @@ class GroupModel {
       'lastMessage': lastMessage,
       'lastMessageTime': lastMessageTime,
       if (description != null) 'description': description,
+      'typingUsers': typingUsers,
     };
   }
 }
