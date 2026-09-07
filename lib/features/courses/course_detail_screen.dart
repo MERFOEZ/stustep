@@ -316,7 +316,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
     final downloadTitle = lesson['title']?.toString() ?? lesson['name']?.toString() ?? '';
     final videoId = _getVideoId(index);
 
-    debugPrint('=== START DOWNLOADING: $downloadUrl ===');
+    print('=== START DOWNLOADING: $downloadUrl ===');
 
     if (downloadUrl.isEmpty) {
       _showCinematicSnackBar('رابط الفيديو غير متوفر للتحميل', isError: true);
@@ -355,7 +355,7 @@ class _CourseDetailScreenState extends State<CourseDetailScreen> {
         _showCinematicSnackBar('تم تحميل الدرس بنجاح ✨');
       }
     } catch (e) {
-      debugPrint('=== DOWNLOAD ERROR: $e ===');
+      print('=== DOWNLOAD ERROR: $e ===');
       if (mounted) {
         setState(() {
           _downloadStatus[videoId] = 'not_downloaded';

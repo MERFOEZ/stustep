@@ -3,7 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:animate_do/animate_do.dart';
 import '../../core/theme/app_theme.dart';
 import '../admission/admission_hub_screen.dart';
-import '../ai/ai_chat_screen.dart';
+import '../saie/presentation/pages/role_selection_page.dart';
 import 'service_detail_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -28,13 +28,8 @@ class HomeScreen extends StatelessWidget {
             ],
           ),
         ),
-        child: RefreshIndicator(
-          onRefresh: () async {
-            await Future.delayed(const Duration(milliseconds: 500));
-            // Trigger rebuild if needed
-          },
-          child: CustomScrollView(
-            slivers: [
+        child: CustomScrollView(
+          slivers: [
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.all(20.0),
@@ -134,6 +129,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                     0,
                     'major_matcher_desc',
+                    destinationBuilder: (_) => const RoleSelectionPage(),
                   ),
                   _buildServiceCard(
                     context,
@@ -148,21 +144,39 @@ class HomeScreen extends StatelessWidget {
                   ),
                   _buildServiceCard(
                     context,
-                    'ai_chat'.tr(),
-                    Icons.smart_toy_rounded,
+                    'gpa_predictor'.tr(),
+                    Icons.calculate,
+                    const LinearGradient(
+                      colors: [Color(0xFFFFAB00), Color(0xFFFFD54F)],
+                    ),
+                    200,
+                    'gpa_predictor_desc',
+                  ),
+                  _buildServiceCard(
+                    context,
+                    'marketplace'.tr(),
+                    Icons.shopping_bag,
+                    const LinearGradient(
+                      colors: [Color(0xFFD500F9), Color(0xFFE040FB)],
+                    ),
+                    300,
+                    'marketplace_desc',
+                  ),
+                  _buildServiceCard(
+                    context,
+                    'scholarship_radar'.tr(),
+                    Icons.radar,
                     const LinearGradient(
                       colors: [Color(0xFFFF1744), Color(0xFFFF5252)],
                     ),
-                    200,
-                    'ai_chat_desc',
-                    destinationBuilder: (_) => const AIChatScreen(),
+                    400,
+                    'scholarship_radar_desc',
                   ),
                 ]),
               ),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 100)),
           ],
-        ),
         ),
       ),
     );

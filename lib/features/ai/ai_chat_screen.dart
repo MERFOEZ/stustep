@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:file_picker/file_picker.dart';
 import '../../core/services/ai_service.dart';
-import '../../core/theme/app_theme.dart';
 import 'package:animate_do/animate_do.dart';
 
 class AIChatScreen extends StatefulWidget {
@@ -189,21 +188,6 @@ class _AIChatScreenState extends State<AIChatScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: BoxDecoration(
-            gradient: AppTheme.primaryGradient(context),
-          ),
-        ),
-        title: Text(
-          'ai_chat'.tr(),
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
-        ),
-        iconTheme: const IconThemeData(color: Colors.white),
-      ),
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(

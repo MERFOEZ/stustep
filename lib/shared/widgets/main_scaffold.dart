@@ -5,7 +5,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/services/auth_service.dart';
 import '../../features/auth/login_screen.dart';
 import '../../features/home/home_screen.dart';
-import '../../features/profile/profile_screen.dart';
+import '../../features/ai/ai_chat_screen.dart';
 import '../../features/courses/colleges_screen.dart';
 import '../../features/chat/chat_groups_screen.dart';
 import '../../features/downloads/downloads_screen.dart';
@@ -25,11 +25,11 @@ class _MainScaffoldState extends State<MainScaffold> {
   String _userEmail = '';
 
   final List<Widget> _pages = [
-    const DownloadsScreen(),
-    const CollegesScreen(),
-    const HomeScreen(),
+    const AIChatScreen(),
     const ChatGroupsScreen(),
-    const ProfileScreen(),
+    const HomeScreen(),
+    const CollegesScreen(),
+    const DownloadsScreen(),
   ];
 
   @override
@@ -136,21 +136,21 @@ class _MainScaffoldState extends State<MainScaffold> {
         child: Row(
           children: [
             Expanded(
-              child: _buildNavItem(0, Icons.download_rounded, 'downloads'.tr()),
+              child: _buildNavItem(0, Icons.smart_toy_rounded, 'ai_chat'.tr()),
             ),
             Expanded(
+              child: _buildNavItem(1, Icons.chat_bubble_rounded, 'groups'.tr()),
+            ),
+            Expanded(child: _buildNavItem(2, Icons.home_rounded, 'home'.tr())),
+            Expanded(
               child: _buildNavItem(
-                1,
+                3,
                 Icons.account_balance_rounded,
                 'colleges'.tr(),
               ),
             ),
-            Expanded(child: _buildNavItem(2, Icons.home_rounded, 'home'.tr())),
             Expanded(
-              child: _buildNavItem(3, Icons.chat_bubble_rounded, 'groups'.tr()),
-            ),
-            Expanded(
-              child: _buildNavItem(4, Icons.person_rounded, 'profile'.tr()),
+              child: _buildNavItem(4, Icons.download_rounded, 'downloads'.tr()),
             ),
           ],
         ),
@@ -211,15 +211,15 @@ class _MainScaffoldState extends State<MainScaffold> {
   String _getPageTitle(int index) {
     switch (index) {
       case 0:
-        return 'downloads'.tr();
+        return 'ai_chat'.tr();
       case 1:
-        return 'colleges'.tr();
+        return 'groups'.tr();
       case 2:
         return 'home'.tr();
       case 3:
-        return 'groups'.tr();
+        return 'colleges'.tr();
       case 4:
-        return 'profile'.tr();
+        return 'downloads'.tr();
       default:
         return 'app_name'.tr();
     }

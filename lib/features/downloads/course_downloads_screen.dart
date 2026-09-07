@@ -449,7 +449,7 @@ class _CourseDownloadsScreenState extends State<CourseDownloadsScreen>
               });
               await VideoDownloadService.deleteDownload(videoId);
               _refreshSize();
-              if (_videos.isEmpty && mounted && context.mounted) {
+              if (_videos.isEmpty && mounted) {
                 Navigator.pop(context);
               }
             },

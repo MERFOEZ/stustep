@@ -73,7 +73,7 @@ class _CollegesScreenState extends State<CollegesScreen> {
               FirebaseFirestore.instance.collection('colleges').snapshots(),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
-              debugPrint('=== APP_STATE: Loading... ===');
+              print('=== APP_STATE: Loading... ===');
               return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -100,7 +100,7 @@ class _CollegesScreenState extends State<CollegesScreen> {
             }
 
             if (snapshot.hasError) {
-              debugPrint('=== APP_ERROR: ${snapshot.error} ===');
+              print('=== APP_ERROR: ${snapshot.error} ===');
               return Center(
                 child: FadeIn(
                   child: Column(
@@ -141,7 +141,7 @@ class _CollegesScreenState extends State<CollegesScreen> {
             }
 
             if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-              debugPrint('=== APP_STATE: No Data or Empty ===');
+              print('=== APP_STATE: No Data or Empty ===');
               return Center(
                 child: FadeIn(
                   child: Column(
@@ -168,7 +168,7 @@ class _CollegesScreenState extends State<CollegesScreen> {
             }
 
             final docs = snapshot.data!.docs;
-            debugPrint('=== APP_SUCCESS: Found ${docs.length} colleges ===');
+            print('=== APP_SUCCESS: Found ${docs.length} colleges ===');
 
             return CustomScrollView(
               slivers: [
@@ -214,11 +214,11 @@ class _CollegesScreenState extends State<CollegesScreen> {
                         String? iconName;
                         try {
                           final data = doc.data() as Map<String, dynamic>? ?? {};
-                          debugPrint('--- Mapping doc ${doc.id}: $data ---');
+                          print('--- Mapping doc ${doc.id}: $data ---');
                           name = data['name'] as String? ?? '';
                           iconName = data['icon'] as String?;
                         } catch (e) {
-                          debugPrint('=== APP_MAPPING_ERROR: Failed to map doc ${doc.id}: $e ===');
+                          print('=== APP_MAPPING_ERROR: Failed to map doc ${doc.id}: $e ===');
                         }
                         final gradient =
                             _gradients[index % _gradients.length];

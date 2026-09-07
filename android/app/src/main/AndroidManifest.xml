@@ -2,10 +2,6 @@
     <!-- صلاحيات الشبكة لبث الفيديو من Archive.org -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-    <!-- صلاحيات الإشعارات -->
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <uses-permission android:name="android.permission.VIBRATE"/>
-    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <application
         android:label="stustep"
         android:name="${applicationName}"
@@ -39,15 +35,10 @@
             android:name="flutterEmbedding"
             android:value="2" />
         
+        <!-- Google AdMob App ID -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-6790626532501505~7464938883"/>
-
-        <!-- UCrop Activity for image_cropper package -->
-        <activity
-            android:name="com.yalantis.ucrop.UCropActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

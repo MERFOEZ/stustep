@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import '../../features/chat/models/group_model.dart';
 import '../../features/chat/models/message_model.dart';
-import 'notification_service.dart';
 
 class ChatService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -105,11 +104,9 @@ class ChatService {
     String senderId,
     String senderName, {
     String? senderPhotoUrl,
-    String? senderRole,
     File? file,
     String? fileName,
     String? fileType,
-    String? repliedToMessageId,
     String? repliedToText,
     String? repliedToSender,
   }) async {
@@ -128,14 +125,12 @@ class ChatService {
         'senderId': senderId,
         'senderName': senderName,
         if (senderPhotoUrl != null) 'senderPhotoUrl': senderPhotoUrl,
-        if (senderRole != null) 'senderRole': senderRole,
         'text': text,
         'timestamp': timestamp,
         'localFilePath': file.path,
         'isUploading': true,
         if (fileName != null) 'fileName': fileName,
         if (fileType != null) 'fileType': fileType,
-        if (repliedToMessageId != null) 'repliedToMessageId': repliedToMessageId,
         if (repliedToText != null) 'repliedToText': repliedToText,
         if (repliedToSender != null) 'repliedToSender': repliedToSender,
       };
@@ -160,11 +155,9 @@ class ChatService {
         'senderId': senderId,
         'senderName': senderName,
         if (senderPhotoUrl != null) 'senderPhotoUrl': senderPhotoUrl,
-        if (senderRole != null) 'senderRole': senderRole,
         'text': text,
         'timestamp': timestamp,
         'isUploading': false,
-        if (repliedToMessageId != null) 'repliedToMessageId': repliedToMessageId,
         if (repliedToText != null) 'repliedToText': repliedToText,
         if (repliedToSender != null) 'repliedToSender': repliedToSender,
       };
@@ -178,14 +171,6 @@ class ChatService {
 
       await batch.commit();
     }
-
-    // Send push notification to the group's topic
-    // Do not await this so it doesn't block the UI
-    NotificationService().sendNotificationToTopic(
-      topic: 'group_$groupId',
-      title: 'رسالة جديدة في المجموعة',
-      body: '$senderName: ${file != null ? 'أرسل ملف/صورة' : text}',
-    );
   }
 
   /// Helper to upload file in the background and update Firestore document when done.
@@ -224,85 +209,12 @@ class ChatService {
     }
   }
 
-  /// Toggle a reaction on a message
-  Future<void> toggleReaction({
-    required String groupId,
-    required String messageId,
-    required String userId,
-    required String emoji,
-  }) async {
-    final messageRef = _firestore
-        .collection('groups')
-        .doc(groupId)
-        .collection('messages')
-        .doc(messageId);
-
-    try {
-      await _firestore.runTransaction((transaction) async {
-        final snapshot = await transaction.get(messageRef);
-        if (!snapshot.exists) return;
-
-        final data = snapshot.data() as Map<String, dynamic>;
-        final currentReactions = Map<String, dynamic>.from(data['reactions'] ?? {});
-
-        if (currentReactions[userId] == emoji) {
-          // If the same emoji is clicked, remove it
-          currentReactions.remove(userId);
-        } else {
-          // Otherwise, set/update the emoji
-          currentReactions[userId] = emoji;
-        }
-
-        transaction.update(messageRef, {'reactions': currentReactions});
-      });
-    } catch (e) {
-      debugPrint('Error toggling reaction: $e');
-    }
-  }
-
-
-  /// Update typing status for a user in a group
-  Future<void> updateTypingStatus(String groupId, String userId, bool isTyping) async {
-    final groupRef = _firestore.collection('groups').doc(groupId);
-    try {
-      if (isTyping) {
-        await groupRef.update({
-          'typingUsers': FieldValue.arrayUnion([userId])
-        });
-      } else {
-        await groupRef.update({
-          'typingUsers': FieldValue.arrayRemove([userId])
-        });
-      }
-    } catch (e) {
-      debugPrint('Error updating typing status: $e');
-    }
-  }
-
-  /// Mark message as read
-  Future<void> markMessageAsRead(String groupId, String messageId, String userId) async {
-    try {
-      await _firestore
-          .collection('groups')
-          .doc(groupId)
-          .collection('messages')
-          .doc(messageId)
-          .update({
-        'readBy': FieldValue.arrayUnion([userId]),
-      });
-    } catch (e) {
-      debugPrint('Error marking message as read: $e');
-    }
-  }
 
   /// Add a user to the members array of a group in Firestore.
   Future<void> joinGroup(String groupId, String userId) async {
     await _firestore.collection('groups').doc(groupId).update({
       'members': FieldValue.arrayUnion([userId]),
     });
-    
-    // Subscribe to group push notifications topic
-    await NotificationService().subscribeToGroup(groupId);
   }
 
   /// Initialize the two default academic groups if the collection is empty.

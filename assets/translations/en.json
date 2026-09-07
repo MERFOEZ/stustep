@@ -26,8 +26,6 @@
   "model_claude": "Claude 3.5 Sonnet",
   "model_gpt": "GPT-4o Mini",
   "typing": "Typing...",
-  "online": "Online",
-  "last_seen": "Last seen",
   "attach_file": "Attach File",
   "choose_image": "Choose Image",
   "choose_video": "Choose Video",
@@ -67,7 +65,6 @@
   "course_desc_placeholder": "This course provides a comprehensive and thorough explanation of all basic and advanced concepts. The content is constantly updated to keep pace with the latest academic requirements.",
   "major_matcher_desc": "Discover your ideal academic path using our advanced major matching algorithm.",
   "university_portal_desc": "Explore comprehensive information about universities and admission requirements.",
-  "ai_chat_desc": "Chat with the AI assistant for instant answers and explanations.",
   "gpa_predictor_desc": "Calculate and predict your GPA based on your current and expected grades.",
   "marketplace_desc": "Buy and sell academic materials, books, and tools with other students.",
   "scholarship_radar_desc": "Stay updated with the latest scholarship opportunities worldwide.",
@@ -237,10 +234,6 @@
       "matcher": {
         "title": "Major Matcher",
         "desc": "Suggestions that fit your GPA and interests"
-      },
-      "portal": {
-        "title": "Official University Portal",
-        "desc": "Apply, check results and pay fees on the university site"
       }
     },
     "certificate_type": {
@@ -437,30 +430,6 @@
       "delete_title": "Delete paper",
       "delete_confirm": "\"{title}\" will be permanently deleted. Are you sure?",
       "deleted": "Paper deleted"
-    },
-    "portal": {
-      "title": "Official University Portal",
-      "external_notice": "These are official university links and they open outside the app. Applying and paying fees happen on the university site itself — none of your data passes through this app.",
-      "empty": "No official university links have been added yet",
-      "open_failed": "Could not open the link",
-      "links": {
-        "website": {
-          "title": "Official Website",
-          "desc": "University home page and announcements"
-        },
-        "admission_portal": {
-          "title": "Online Application Portal",
-          "desc": "Submit your application and upload documents"
-        },
-        "results": {
-          "title": "Admission Results",
-          "desc": "Check the outcome of your application"
-        },
-        "fees_payment": {
-          "title": "Fees & Online Payment",
-          "desc": "Fee schedule and settling your dues"
-        }
-      }
     }
   }
 }
