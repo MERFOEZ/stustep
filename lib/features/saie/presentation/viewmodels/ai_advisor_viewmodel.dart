@@ -12,6 +12,7 @@ import 'package:stustep/features/saie/engine_exceptions.dart';
 import 'package:stustep/features/saie/engine_result.dart';
 import 'package:stustep/features/saie/llm/llm_client.dart';
 import 'package:stustep/features/saie/llm/llm_request.dart';
+import 'package:stustep/features/saie/llm/llm_response.dart';
 import 'package:stustep/features/saie/presentation/viewmodels/advisor_ui_state.dart';
 import 'package:stustep/features/saie/repositories/asset_knowledge_repository.dart';
 import 'package:stustep/features/saie/saie_engine.dart';
@@ -168,26 +169,17 @@ class AiAdvisorViewModel extends Notifier<AdvisorUiState> {
 
   /// Direct AI call — used by all roles in the new architecture.
   /// [isSystemTrigger]: if true, the userText is NOT shown as a user bubble.
+  ///
+  /// يجرب النموذج الأساسي (HuggingFace) أولاً، وإذا فشل ينتقل تلقائياً
+  /// للنموذج الاحتياطي (QwenCloud) بصمت تام — لا تظهر أي رسالة خطأ للمستخدم.
   Future<void> _sendDirectToGemini(
     String userText, {
     bool isSystemTrigger = false,
   }) async {
-    // Validate API key first.
-    if (!GeminiConfig.isConfigured) {
-      _addMessage(
-        '⚠️ لم يتم ضبط مفتاح API بعد. يرجى التواصل مع المطوّر.',
-        ChatSender.assistant,
-      );
-      state = state.copyWith(status: AdvisorStatus.ready, isTyping: false);
-      return;
-    }
-
     // Build messages: [system] + [history] + [current message]
     final systemMsg = LlmMessage.system(state.systemContext);
 
     final allMsgs = state.messages;
-    // For system triggers the history IS the full message list.
-    // For normal user messages exclude the last one (already added by caller).
     final historySlice = isSystemTrigger
         ? allMsgs
         : (allMsgs.length > 1
@@ -204,27 +196,53 @@ class AiAdvisorViewModel extends Notifier<AdvisorUiState> {
             : LlmMessage.assistant(m.text))
         .toList();
 
-    final request = LlmRequest(
-      requestId: _uuid.v4(),
-      task: LlmTask.academicDiscussion,
-      modelId: GeminiConfig.config.modelId,
-      provider: GeminiConfig.config.provider,
-      messages: [systemMsg, ...historyMsgs, LlmMessage.user(userText)],
-      maxTokens: GeminiConfig.config.maxResponseTokens,
-      temperature: GeminiConfig.config.temperature,
-      createdAt: DateTime.now(),
-    );
+    final baseMessages = [systemMsg, ...historyMsgs, LlmMessage.user(userText)];
 
-    final client = LlmClient(config: GeminiConfig.config);
-    final response = await client.send(
-      request: request,
-      fallbackText: 'عذراً، لا أستطيع الرد الآن. يرجى المحاولة لاحقاً.',
-    );
+    // ── محاولة 1: النموذج الأساسي (HuggingFace) ──────────────────────────
+    LlmResponse? response;
 
-    // Never show raw API errors, JSON, or model names to the user.
-    final replyText = response.isUsable
+    if (GeminiConfig.isConfigured) {
+      final primaryRequest = LlmRequest(
+        requestId: _uuid.v4(),
+        task: LlmTask.academicDiscussion,
+        modelId: GeminiConfig.config.modelId,
+        provider: GeminiConfig.config.provider,
+        messages: baseMessages,
+        maxTokens: GeminiConfig.config.maxResponseTokens,
+        temperature: GeminiConfig.config.temperature,
+        createdAt: DateTime.now(),
+      );
+      final primaryClient = LlmClient(config: GeminiConfig.config);
+      response = await primaryClient.send(
+        request: primaryRequest,
+        fallbackText: '',
+      );
+    }
+
+    // ── محاولة 2: النموذج الاحتياطي (QwenCloud) — صامت تماماً ────────────
+    if ((response == null || !response.isUsable) &&
+        GeminiConfig.isFallbackConfigured) {
+      final fallbackRequest = LlmRequest(
+        requestId: _uuid.v4(),
+        task: LlmTask.academicDiscussion,
+        modelId: GeminiConfig.fallbackConfig.modelId,
+        provider: GeminiConfig.fallbackConfig.provider,
+        messages: baseMessages,
+        maxTokens: GeminiConfig.fallbackConfig.maxResponseTokens,
+        temperature: GeminiConfig.fallbackConfig.temperature,
+        createdAt: DateTime.now(),
+      );
+      final fallbackClient = LlmClient(config: GeminiConfig.fallbackConfig);
+      response = await fallbackClient.send(
+        request: fallbackRequest,
+        fallbackText: '',
+      );
+    }
+
+    // ── النتيجة النهائية — لا تُظهر أبداً رسائل تقنية للمستخدم ──────────
+    final replyText = (response != null && response.isUsable)
         ? response.text
-        : 'عذراً، لم أتمكن من معالجة طلبك الآن. يرجى المحاولة مجدداً. 🙏';
+        : 'أعتذر، أواجه صعوبة في الاتصال حالياً. يرجى المحاولة بعد قليل. 🙏';
 
     _addMessage(replyText, ChatSender.assistant);
     state = state.copyWith(
@@ -232,6 +250,7 @@ class AiAdvisorViewModel extends Notifier<AdvisorUiState> {
       isTyping: false,
     );
   }
+
 
 
   /// Continue a discussion (after recommendation).

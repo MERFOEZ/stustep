@@ -1,7 +1,7 @@
 /// SAIE LLM — LlmClient
 ///
-/// The HTTP transport layer. Sends [LlmRequest]s to the configured provider
-/// using dart:io HttpClient (pure Dart — no Flutter, no http package required).
+/// The HTTP transport layer. Sends [LlmRequest]s to the configured provider.
+/// Uses package:http — guaranteed to work on Android, iOS, Web, and Desktop.
 ///
 /// All failures are caught and converted to [LlmResponse.fallback] via
 /// [LlmErrorHandler]. The engine NEVER crashes because of LLM failures.
@@ -9,8 +9,9 @@ library;
 
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
+import 'dart:developer' as dev;
 
+import 'package:http/http.dart' as http;
 import 'package:stustep/features/saie/llm/llm_configuration.dart';
 import 'package:stustep/features/saie/llm/llm_error_handler.dart';
 import 'package:stustep/features/saie/llm/llm_provider.dart';
@@ -23,30 +24,25 @@ import 'package:stustep/features/saie/llm/llm_retry_policy.dart';
 // LlmClient
 // ─────────────────────────────────────────────────────────────────────────────
 
-/// Pure Dart HTTP client for OpenAI-compatible LLM endpoints.
-///
-/// Uses [dart:io] HttpClient — no third-party HTTP package needed.
-/// All I/O errors, timeouts, and invalid responses are caught internally.
+/// HTTP client for OpenAI-compatible LLM endpoints.
+/// Uses package:http — works on all Flutter platforms.
 final class LlmClient {
   final LlmConfiguration _config;
   final LlmErrorHandler _errorHandler;
   final LlmRateLimiter _rateLimiter;
 
-
   LlmClient({
     required LlmConfiguration config,
     LlmErrorHandler errorHandler = const LlmErrorHandler(),
     LlmRateLimiter? rateLimiter,
-  })  : _config = config,
-        _errorHandler = errorHandler,
-        _rateLimiter = rateLimiter ??
-            LlmRateLimiter(maxRequests: 60, window: const Duration(minutes: 1));
+  }) : _config = config,
+       _errorHandler = errorHandler,
+       _rateLimiter =
+           rateLimiter ??
+           LlmRateLimiter(maxRequests: 60, window: const Duration(minutes: 1));
 
   // ── Public API ──────────────────────────────────────────────────────────────
 
-  /// Send [request] to the LLM and return a [LlmResponse].
-  ///
-  /// Never throws. All failures produce a [LlmResponse] with fallback content.
   Future<LlmResponse> send({
     required LlmRequest request,
     required String fallbackText,
@@ -85,93 +81,94 @@ final class LlmClient {
     LlmResponse? last;
     for (var attempt = 0; attempt <= policy.maxAttempts; attempt++) {
       if (attempt > 0) {
-        final delay = policy.delayForAttempt(attempt);
-        await Future<void>.delayed(delay);
+        await Future<void>.delayed(policy.delayForAttempt(attempt));
       }
       last = await _sendOnce(request: request, fallbackText: fallbackText);
       if (last.isUsable) return last;
-      if (!_errorHandler.isRetryable(
-        _categoryFromResponse(last),
-      )) { break; }
+      if (!_errorHandler.isRetryable(_categoryFromResponse(last))) break;
     }
     return last!;
   }
 
   LlmErrorCategory _categoryFromResponse(LlmResponse r) => switch (r.status) {
     LlmResponseStatus.rateLimited => LlmErrorCategory.rateLimited,
-    LlmResponseStatus.timedOut => LlmErrorCategory.timeout,
-    LlmResponseStatus.error => LlmErrorCategory.serverError,
-    _ => LlmErrorCategory.unknown,
+    LlmResponseStatus.timedOut    => LlmErrorCategory.timeout,
+    LlmResponseStatus.error       => LlmErrorCategory.serverError,
+    _                             => LlmErrorCategory.unknown,
   };
 
-  // ── Private: single attempt ─────────────────────────────────────────────────
+  // ── Private: single HTTP attempt ─────────────────────────────────────────────
 
   Future<LlmResponse> _sendOnce({
     required LlmRequest request,
     required String fallbackText,
   }) async {
     final sw = Stopwatch()..start();
-    final client = HttpClient();
-    client.connectionTimeout = _config.timeout;
 
     try {
       final url = _resolveUrl(request);
       final uri = Uri.parse(url);
 
-      final httpRequest = await client
-          .postUrl(uri)
+      final headers = <String, String>{
+        'Content-Type': 'application/json; charset=utf-8',
+        ..._buildHeaders(request.provider),
+        ..._config.customHeaders,
+      };
+
+      final bodyJson = jsonEncode(request.toOpenAiBody());
+
+      dev.log(
+        '[LlmClient] POST $url | model=${request.modelId}',
+        name: 'SAIE',
+      );
+
+      final httpResponse = await http
+          .post(uri, headers: headers, body: bodyJson)
           .timeout(_config.timeout);
 
-      // Headers.
-      httpRequest.headers.contentType = ContentType.json;
-      _buildHeaders(request.provider).forEach((k, v) {
-        httpRequest.headers.set(k, v);
-      });
-      _config.customHeaders.forEach((k, v) {
-        httpRequest.headers.set(k, v);
-      });
-
-      // Body.
-      final body = jsonEncode(request.toOpenAiBody());
-      httpRequest.write(body);
-
-      final httpResponse = await httpRequest.close().timeout(_config.timeout);
       sw.stop();
 
-      final responseBody =
-          await httpResponse.transform(utf8.decoder).join();
+      dev.log(
+        '[LlmClient] HTTP ${httpResponse.statusCode} in ${sw.elapsedMilliseconds}ms',
+        name: 'SAIE',
+      );
 
       if (httpResponse.statusCode != 200) {
+        dev.log(
+          '[LlmClient] Error body: ${httpResponse.body}',
+          name: 'SAIE',
+          level: 900,
+        );
         return _errorHandler.handleHttpError(
           request: request,
           statusCode: httpResponse.statusCode,
           fallbackText: fallbackText,
-          body: responseBody,
+          body: httpResponse.body,
         );
       }
 
       _rateLimiter.recordRequest();
       return _parseResponse(
         request: request,
-        body: responseBody,
+        body: httpResponse.body,
         fallbackText: fallbackText,
         latency: sw.elapsed,
       );
     } on TimeoutException {
       sw.stop();
+      dev.log('[LlmClient] Timeout after ${sw.elapsedMilliseconds}ms', name: 'SAIE', level: 900);
       return _errorHandler.handleTimeout(
         request: request,
         fallbackText: fallbackText,
       );
-    } catch (e) {
+    } catch (e, st) {
       sw.stop();
+      dev.log('[LlmClient] Exception: $e', name: 'SAIE', level: 900, stackTrace: st);
       return _errorHandler.handleException(
         request: request,
         error: e,
         fallbackText: fallbackText,
       );
-    } finally {
-      client.close(force: true);
     }
   }
 
@@ -189,25 +186,28 @@ final class LlmClient {
   }
 
   Map<String, String> _buildHeaders(LlmProvider provider) => switch (provider) {
-    LlmProvider.openAI || LlmProvider.ollama || LlmProvider.lmStudio ||
+    LlmProvider.openAI ||
+    LlmProvider.ollama ||
+    LlmProvider.lmStudio ||
     LlmProvider.custom => {
-      if (_config.apiKey.isNotEmpty) 'Authorization': 'Bearer ${_config.apiKey}',
+      if (_config.apiKey.isNotEmpty)
+        'Authorization': 'Bearer ${_config.apiKey}',
     },
     LlmProvider.azureOpenAI => {
       if (_config.apiKey.isNotEmpty) 'api-key': _config.apiKey,
     },
     LlmProvider.openRouter => {
-      if (_config.apiKey.isNotEmpty) 'Authorization': 'Bearer ${_config.apiKey}',
+      if (_config.apiKey.isNotEmpty)
+        'Authorization': 'Bearer ${_config.apiKey}',
       'HTTP-Referer': 'https://sustep.app',
       'X-Title': 'StuStep SAIE',
     },
-    // Gemini OpenAI-compatible endpoint uses X-goog-api-key
     LlmProvider.gemini => {
-      if (_config.apiKey.isNotEmpty) 'Authorization': 'Bearer ${_config.apiKey}',
+      if (_config.apiKey.isNotEmpty)
+        'Authorization': 'Bearer ${_config.apiKey}',
     },
     LlmProvider.none => const {},
   };
-
 
   LlmResponse _parseResponse({
     required LlmRequest request,
@@ -226,7 +226,8 @@ final class LlmClient {
         );
       }
       final message =
-          (choices.first as Map<String, dynamic>)['message'] as Map<String, dynamic>?;
+          (choices.first as Map<String, dynamic>)['message']
+              as Map<String, dynamic>?;
       final text = (message?['content'] as String?)?.trim() ?? '';
       if (text.isEmpty) {
         return _errorHandler.handleInvalidContent(

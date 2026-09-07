@@ -1,0 +1,377 @@
+ .vscode/settings.json                              |    4 [31m-[m
+ CLAUDE.md                                          |  128 [31m-[m
+ README.md                                          |    2 [32m+[m[31m-[m
+ android/app/build.gradle.kts                       |    7 [32m+[m[31m-[m
+ android/app/google-services.json                   |   54 [31m-[m
+ android/app/src/main/AndroidManifest.xml           |   38 [32m+[m[31m-[m
+ .../stustep => sustep/spea}/MainActivity.kt        |    2 [32m+[m[31m-[m
+ .../build/reports/problems/problems-report.html    |  663 [31m--[m
+ android/settings.gradle.kts                        |    3 [31m-[m
+ assets/images/ICloud_logo.svg.webp                 |  Bin [31m17618[m -> [32m0[m bytes
+ assets/images/claude_logo.jpg                      |  Bin [31m3654[m -> [32m0[m bytes
+ assets/images/deepseek_logo.png                    |  Bin [31m19066[m -> [32m0[m bytes
+ assets/images/gemini_logo.png                      |  Bin [31m28879[m -> [32m0[m bytes
+ assets/images/gpt_logo.png                         |  Bin [31m10088[m -> [32m0[m bytes
+ assets/images/images.png                           |  Bin [31m4403[m -> [32m0[m bytes
+ assets/seed/admission_seed.json                    |  964 [31m---[m
+ assets/translations/ar.json                        |  433 [31m-[m
+ assets/translations/en.json                        |  435 [31m-[m
+ devtools_options.yaml                              |    3 [31m-[m
+ docs/DEPLOYMENT.md                                 |  146 [31m-[m
+ docs/FINAL_PROJECT_DOCUMENTATION.md                |  462 [31m--[m
+ docs/NEXT_STEPS.md                                 |  122 [31m-[m
+ docs/admission_phase_1_explanation.md              |  304 [31m-[m
+ docs/admission_phase_2_explanation.md              |  314 [31m-[m
+ docs/admission_phase_3_explanation.md              |  241 [31m-[m
+ docs/admission_phase_4_explanation.md              |  335 [31m-[m
+ docs/admission_project_analysis.md                 |  444 [31m--[m
+ firebase.json                                      |   72 [31m-[m
+ firestore.indexes.json                             |    5 [31m-[m
+ firestore.rules                                    |  237 [31m-[m
+ implementation_plan.md                             |   84 [31m-[m
+ ios/Runner.xcodeproj/project.pbxproj               |   12 [32m+[m[31m-[m
+ ios/Runner/Info.plist                              |    4 [32m+[m[31m-[m
+ .../saie_core => core}/models/app_user.dart        |    0
+ .../models/assessment_result.dart                  |    2 [32m+[m[31m-[m
+ .../models/chat_message_model.dart                 |    0
+ .../saie_core => core}/models/conversation.dart    |    4 [32m+[m[31m-[m
+ .../saie_core => core}/models/user_role.dart       |    0
+ lib/core/services/academic_guide_service.dart      |  204 [31m-[m
+ lib/core/services/admission_collections.dart       |   46 [31m-[m
+ lib/core/services/admission_seed_service.dart      |  182 [31m-[m
+ lib/core/services/admission_service.dart           |  119 [31m-[m
+ .../services/ai_context_builder.dart               |    8 [32m+[m[31m-[m
+ lib/core/services/ai_service.dart                  |  141 [31m-[m
+ lib/core/services/app_config_service.dart          |  103 [31m-[m
+ .../services/assessment_service.dart               |    4 [32m+[m[31m-[m
+ lib/core/services/auth_service.dart                |  145 [31m-[m
+ lib/core/services/certificate_service.dart         |   99 [31m-[m
+ lib/core/services/certificate_storage_service.dart |   72 [31m-[m
+ lib/core/services/chat_service.dart                |  254 [31m-[m
+ .../services/conversation_service.dart             |    6 [32m+[m[31m-[m
+ lib/core/services/eligibility_evaluator.dart       |  174 [31m-[m
+ lib/core/services/exam_paper_service.dart          |  192 [31m-[m
+ lib/core/services/external_launcher_service.dart   |   77 [31m-[m
+ lib/core/services/housing_service.dart             |  232 [31m-[m
+ lib/core/services/major_matcher_service.dart       |  220 [31m-[m
+ lib/core/services/matcher_result_service.dart      |  165 [31m-[m
+ lib/core/services/matcher_scoring.dart             |  120 [31m-[m
+ lib/core/services/storage_service.dart             |   79 [31m-[m
+ .../saie_core => core}/services/user_service.dart  |    2 [32m+[m[31m-[m
+ lib/core/services/video_download_service.dart      |  256 [31m-[m
+ lib/core/services/video_encryption_service.dart    |  125 [31m-[m
+ lib/core/theme/app_theme.dart                      |  103 [31m-[m
+ lib/core/theme/theme_provider.dart                 |   34 [31m-[m
+ lib/features/admission/admission_hub_screen.dart   |  215 [31m-[m
+ lib/features/admission/admission_modules.dart      |  102 [31m-[m
+ .../admission/exam_papers/my_papers_screen.dart    |  104 [31m-[m
+ .../exam_papers/papers_colleges_screen.dart        |   85 [31m-[m
+ .../admission/exam_papers/papers_list_screen.dart  |  187 [31m-[m
+ .../admission/exam_papers/upload_paper_screen.dart |  281 [31m-[m
+ .../exam_papers/widgets/exam_paper_card.dart       |  163 [31m-[m
+ .../admission/guide/department_guide_screen.dart   |  222 [31m-[m
+ .../admission/guide/guide_colleges_screen.dart     |  107 [31m-[m
+ .../admission/guide/guide_departments_screen.dart  |  151 [31m-[m
+ .../admission/guide/widgets/guide_list_views.dart  |  165 [31m-[m
+ .../guide/widgets/guide_section_card.dart          |   78 [31m-[m
+ .../admission/guide/widgets/guide_visuals.dart     |   57 [31m-[m
+ .../admission/housing/add_housing_screen.dart      |  297 [31m-[m
+ .../admission/housing/housing_detail_screen.dart   |  210 [31m-[m
+ .../admission/housing/housing_list_screen.dart     |  214 [31m-[m
+ .../admission/housing/my_housings_screen.dart      |  186 [31m-[m
+ .../housing/widgets/housing_action_bar.dart        |  120 [31m-[m
+ .../admission/housing/widgets/housing_card.dart    |  265 [31m-[m
+ .../housing/widgets/housing_filters_sheet.dart     |  297 [31m-[m
+ .../housing/widgets/housing_form_fields.dart       |  210 [31m-[m
+ .../admission/housing/widgets/housing_gallery.dart |  102 [31m-[m
+ .../admission/matcher/interests_picker_screen.dart |  122 [31m-[m
+ .../admission/matcher/matcher_intro_screen.dart    |  114 [31m-[m
+ .../admission/matcher/matcher_results_screen.dart  |  243 [31m-[m
+ lib/features/admission/matcher/what_if_screen.dart |  259 [31m-[m
+ .../matcher/widgets/interest_chip_grid.dart        |  146 [31m-[m
+ .../matcher/widgets/matcher_intro_cards.dart       |  245 [31m-[m
+ .../matcher/widgets/matcher_summary_bar.dart       |  141 [31m-[m
+ .../matcher/widgets/score_breakdown_view.dart      |  165 [31m-[m
+ .../admission/matcher/widgets/suggestion_card.dart |  250 [31m-[m
+ .../admission/matcher/widgets/what_if_sliders.dart |  291 [31m-[m
+ .../admission/models/admission_config.dart         |   92 [31m-[m
+ lib/features/admission/models/admission_enums.dart |  183 [31m-[m
+ .../models/admission_requirement_model.dart        |  202 [31m-[m
+ .../admission/models/certificate_eligibility.dart  |   71 [31m-[m
+ lib/features/admission/models/college_summary.dart |   27 [31m-[m
+ .../models/department_admission_override.dart      |   77 [31m-[m
+ .../admission/models/department_guide_model.dart   |   99 [31m-[m
+ .../admission/models/department_summary.dart       |   30 [31m-[m
+ .../admission/models/effective_requirement.dart    |   46 [31m-[m
+ .../admission/models/entrance_exam_model.dart      |   55 [31m-[m
+ .../admission/models/exam_paper_model.dart         |  112 [31m-[m
+ .../admission/models/high_school_certificate.dart  |   98 [31m-[m
+ lib/features/admission/models/housing_model.dart   |  138 [31m-[m
+ lib/features/admission/models/interest_tag.dart    |   70 [31m-[m
+ .../admission/models/major_suggestion.dart         |   89 [31m-[m
+ lib/features/admission/models/matcher_dataset.dart |   75 [31m-[m
+ lib/features/admission/models/matcher_input.dart   |   64 [31m-[m
+ lib/features/admission/models/matcher_outcome.dart |  106 [31m-[m
+ lib/features/admission/models/subject_catalog.dart |   43 [31m-[m
+ .../admission/models/subject_requirement.dart      |   50 [31m-[m
+ .../requirements/certificate_input_sheet.dart      |  266 [31m-[m
+ .../requirements/college_requirements_screen.dart  |   97 [31m-[m
+ .../requirements/eligibility_result_screen.dart    |  247 [31m-[m
+ .../requirements/requirements_colleges_screen.dart |  104 [31m-[m
+ .../widgets/certificate_form_fields.dart           |  236 [31m-[m
+ .../requirements/widgets/eligibility_banner.dart   |  162 [31m-[m
+ .../widgets/requirement_sections_builder.dart      |  229 [31m-[m
+ .../requirements/widgets/requirement_views.dart    |  236 [31m-[m
+ .../requirements/widgets/subject_grades_field.dart |  135 [31m-[m
+ .../admission/widgets/admission_app_bar.dart       |   52 [31m-[m
+ .../admission/widgets/admission_gradient_card.dart |  121 [31m-[m
+ .../admission/widgets/admission_state_views.dart   |  126 [31m-[m
+ .../admission/widgets/eligibility_visuals.dart     |   83 [31m-[m
+ lib/features/ai/ai_chat_screen.dart                |  762 [31m--[m
+ lib/features/auth/login_screen.dart                |  427 [31m-[m
+ lib/features/auth/register_screen.dart             |  473 [31m--[m
+ lib/features/chat/chat_groups_screen.dart          |  286 [31m-[m
+ lib/features/chat/full_screen_image_screen.dart    |   73 [31m-[m
+ lib/features/chat/group_chat_screen.dart           | 1096 [31m---[m
+ lib/features/chat/models/group_model.dart          |   47 [31m-[m
+ lib/features/chat/models/message_model.dart        |   72 [31m-[m
+ lib/features/courses/colleges_screen.dart          |  378 [31m-[m
+ lib/features/courses/course_detail_screen.dart     |  658 [31m--[m
+ lib/features/courses/courses_screen.dart           |  362 [31m-[m
+ lib/features/courses/departments_screen.dart       |  327 [31m-[m
+ .../downloads/course_downloads_screen.dart         |  673 [31m--[m
+ lib/features/downloads/downloads_screen.dart       |  570 [31m--[m
+ lib/features/home/home_screen.dart                 |  319 [31m-[m
+ lib/features/home/service_detail_screen.dart       |  195 [31m-[m
+ lib/features/settings/settings_screen.dart         |  171 [31m-[m
+ lib/features/splash/splash_screen.dart             |  119 [31m-[m
+ .../video_player/secure_video_player_screen.dart   | 1185 [31m---[m
+ lib/firebase_options.dart                          |   88 [31m-[m
+ lib/{features => }/gemini_config.dart              |   10 [32m+[m[31m-[m
+ lib/main.dart                                      |  100 [32m+[m[31m-[m
+ lib/{features => }/saie/analysis/analysis.dart     |    0
+ .../saie/analysis/answer_completion_context.dart   |   12 [32m+[m[31m-[m
+ .../analysis/answer_completion_evaluation.dart     |    0
+ .../saie/analysis/answer_completion_evaluator.dart |    8 [32m+[m[31m-[m
+ .../saie/analysis/answer_feature_extractor.dart    |    4 [32m+[m[31m-[m
+ .../saie/analysis/answer_features.dart             |    0
+ .../saie/analysis/answer_history.dart              |    4 [32m+[m[31m-[m
+ .../saie/analysis/answer_intelligence_engine.dart  |   32 [32m+[m[31m-[m
+ .../saie/analysis/answer_quality_evaluator.dart    |   10 [32m+[m[31m-[m
+ lib/{features => }/saie/analysis/answer_score.dart |    0
+ .../saie/analysis/answer_validation.dart           |    0
+ .../saie/analysis/confidence_updater.dart          |    6 [32m+[m[31m-[m
+ .../saie/analysis/dimension_updater.dart           |    4 [32m+[m[31m-[m
+ .../saie/analysis/evidence_extractor.dart          |   12 [32m+[m[31m-[m
+ .../saie/analysis/semantic_similarity.dart         |    0
+ .../saie/analysis/structured_answer_resolver.dart  |    4 [32m+[m[31m-[m
+ .../assessment/adaptive_assessment_engine.dart     |   28 [32m+[m[31m-[m
+ lib/{features => }/saie/assessment/assessment.dart |    0
+ .../saie/assessment/assessment_completion.dart     |    8 [32m+[m[31m-[m
+ .../saie/assessment/assessment_configuration.dart  |    2 [32m+[m[31m-[m
+ .../saie/assessment/assessment_controller.dart     |   14 [32m+[m[31m-[m
+ .../saie/assessment/assessment_progress.dart       |    0
+ .../saie/assessment/assessment_state.dart          |   10 [32m+[m[31m-[m
+ .../saie/assessment/assessment_statistics.dart     |    6 [32m+[m[31m-[m
+ .../saie/assessment/coverage_engine.dart           |    4 [32m+[m[31m-[m
+ .../saie/assessment/knowledge_gap_engine.dart      |    2 [32m+[m[31m-[m
+ .../saie/assessment/question_history.dart          |    2 [32m+[m[31m-[m
+ .../saie/assessment/question_planner.dart          |   14 [32m+[m[31m-[m
+ .../saie/assessment/question_selector.dart         |   16 [32m+[m[31m-[m
+ .../saie/conversation/conversation.dart            |    0
+ .../saie/conversation/conversation_context.dart    |   14 [32m+[m[31m-[m
+ .../saie/conversation/conversation_controller.dart |   58 [32m+[m[31m-[m
+ .../saie/conversation/conversation_engine.dart     |   52 [32m+[m[31m-[m
+ .../saie/conversation/conversation_event.dart      |    2 [32m+[m[31m-[m
+ .../saie/conversation/conversation_history.dart    |    2 [32m+[m[31m-[m
+ .../saie/conversation/conversation_language.dart   |    2 [32m+[m[31m-[m
+ .../saie/conversation/conversation_memory.dart     |   10 [32m+[m[31m-[m
+ .../saie/conversation/conversation_phase.dart      |    2 [32m+[m[31m-[m
+ .../saie/conversation/conversation_policy.dart     |    0
+ .../saie/conversation/conversation_router.dart     |    8 [32m+[m[31m-[m
+ .../saie/conversation/conversation_summary.dart    |    6 [32m+[m[31m-[m
+ lib/{features => }/saie/core/constants.dart        |    0
+ lib/{features => }/saie/core/core.dart             |    2 [32m+[m[31m-[m
+ lib/{features => }/saie/core/enums.dart            |    0
+ lib/{features => }/saie/core/extensions.dart       |    2 [32m+[m[31m-[m
+ lib/{features => }/saie/core/failures.dart         |    0
+ lib/{features => }/saie/core/result.dart           |    2 [32m+[m[31m-[m
+ .../saie/decision/answer_detector.dart             |   12 [32m+[m[31m-[m
+ .../saie/decision/clarification_detector.dart      |   12 [32m+[m[31m-[m
+ .../saie/decision/cognitive_decision_engine.dart   |   16 [32m+[m[31m-[m
+ .../decision/contextual_answer_interpreter.dart    |    4 [32m+[m[31m-[m
+ .../saie/decision/continuation_detector.dart       |    8 [32m+[m[31m-[m
+ .../saie/decision/contradiction_detector.dart      |    8 [32m+[m[31m-[m
+ .../saie/decision/conversation_context.dart        |   12 [32m+[m[31m-[m
+ .../saie/decision/conversation_state.dart          |    8 [32m+[m[31m-[m
+ lib/{features => }/saie/decision/decision.dart     |    2 [32m+[m[31m-[m
+ .../saie/decision/decision_confidence.dart         |    2 [32m+[m[31m-[m
+ .../saie/decision/decision_context.dart            |    4 [32m+[m[31m-[m
+ .../saie/decision/decision_result.dart             |    8 [32m+[m[31m-[m
+ .../saie/decision/discussion_detector.dart         |    8 [32m+[m[31m-[m
+ .../saie/decision/intent_classifier.dart           |   16 [32m+[m[31m-[m
+ .../saie/decision/language_detector.dart           |    0
+ .../saie/decision/message_analyzer.dart            |    8 [32m+[m[31m-[m
+ .../saie/decision/message_analyzer_service.dart    |   10 [32m+[m[31m-[m
+ .../saie/decision/question_detector.dart           |    8 [32m+[m[31m-[m
+ .../saie/decision/semantic_message_classifier.dart |    6 [32m+[m[31m-[m
+ .../saie/decision/semantic_message_type.dart       |    0
+ .../saie/decision/supported_intent.dart            |    0
+ lib/{features => }/saie/domain/domain.dart         |    0
+ .../repositories/i_knowledge_repository.dart       |   12 [32m+[m[31m-[m
+ .../domain/repositories/i_profile_repository.dart  |    6 [32m+[m[31m-[m
+ .../domain/repositories/i_session_repository.dart  |    4 [32m+[m[31m-[m
+ .../domain/repositories/i_student_repository.dart  |    6 [32m+[m[31m-[m
+ .../saie/domain/repositories/repositories.dart     |    0
+ .../domain/usecases/create_student_use_case.dart   |   12 [32m+[m[31m-[m
+ .../usecases/knowledge_semantic_validator.dart     |   10 [32m+[m[31m-[m
+ .../usecases/load_knowledge_base_use_case.dart     |   16 [32m+[m[31m-[m
+ .../domain/usecases/start_session_use_case.dart    |   16 [32m+[m[31m-[m
+ .../saie/domain/usecases/use_case_base.dart        |    2 [32m+[m[31m-[m
+ .../saie/domain/usecases/usecases.dart             |    0
+ lib/{features => }/saie/engine/engine.dart         |    0
+ lib/{features => }/saie/engine_configuration.dart  |    6 [32m+[m[31m-[m
+ lib/{features => }/saie/engine_events.dart         |    8 [32m+[m[31m-[m
+ lib/{features => }/saie/engine_exceptions.dart     |    0
+ lib/{features => }/saie/engine_result.dart         |   16 [32m+[m[31m-[m
+ lib/{features => }/saie/engine_state.dart          |   16 [32m+[m[31m-[m
+ .../saie/explainable/comparison_explainer.dart     |    8 [32m+[m[31m-[m
+ .../saie/explainable/decision_explainer.dart       |   12 [32m+[m[31m-[m
+ .../saie/explainable/dimension_summary.dart        |    2 [32m+[m[31m-[m
+ .../saie/explainable/evidence_summary.dart         |    4 [32m+[m[31m-[m
+ .../saie/explainable/explainable.dart              |    0
+ .../saie/explainable/explainable_ai_engine.dart    |   22 [32m+[m[31m-[m
+ .../saie/explainable/improvement_suggestions.dart  |    6 [32m+[m[31m-[m
+ .../saie/explainable/reason_builder.dart           |   10 [32m+[m[31m-[m
+ lib/{features => }/saie/knowledge/knowledge.dart   |    0
+ .../saie/knowledge/question_knowledge_base.dart    |    0
+ lib/{features => }/saie/llm/llm.dart               |    0
+ lib/{features => }/saie/llm/llm_client.dart        |   14 [32m+[m[31m-[m
+ lib/{features => }/saie/llm/llm_configuration.dart |    4 [32m+[m[31m-[m
+ .../saie/llm/llm_context_builder.dart              |   16 [32m+[m[31m-[m
+ lib/{features => }/saie/llm/llm_error_handler.dart |    4 [32m+[m[31m-[m
+ .../saie/llm/llm_explanation_prompt_builder.dart   |   12 [32m+[m[31m-[m
+ .../saie/llm/llm_explanation_service.dart          |   18 [32m+[m[31m-[m
+ lib/{features => }/saie/llm/llm_factory.dart       |   16 [32m+[m[31m-[m
+ lib/{features => }/saie/llm/llm_fallback.dart      |    6 [32m+[m[31m-[m
+ .../saie/llm/llm_prompt_builder.dart               |   10 [32m+[m[31m-[m
+ lib/{features => }/saie/llm/llm_provider.dart      |    0
+ lib/{features => }/saie/llm/llm_rate_limiter.dart  |    0
+ lib/{features => }/saie/llm/llm_request.dart       |    2 [32m+[m[31m-[m
+ lib/{features => }/saie/llm/llm_response.dart      |    2 [32m+[m[31m-[m
+ lib/{features => }/saie/llm/llm_retry_policy.dart  |    0
+ lib/{features => }/saie/llm/llm_service.dart       |   30 [32m+[m[31m-[m
+ .../saie/llm/local_explanation_fallback.dart       |    6 [32m+[m[31m-[m
+ lib/{features => }/saie/llm/qul_intent.dart        |    0
+ .../saie/matching/major_comparison.dart            |    2 [32m+[m[31m-[m
+ lib/{features => }/saie/matching/major_filter.dart |    6 [32m+[m[31m-[m
+ .../saie/matching/major_matcher.dart               |   10 [32m+[m[31m-[m
+ .../saie/matching/major_matching_engine.dart       |   18 [32m+[m[31m-[m
+ .../saie/matching/major_ranking.dart               |    4 [32m+[m[31m-[m
+ lib/{features => }/saie/matching/major_score.dart  |    2 [32m+[m[31m-[m
+ .../saie/matching/major_similarity_calculator.dart |   12 [32m+[m[31m-[m
+ lib/{features => }/saie/matching/matching.dart     |    0
+ .../saie/matching/matching_configuration.dart      |    0
+ .../saie/matching/matching_statistics.dart         |    0
+ .../saie/matching/recommendation_candidate.dart    |    2 [32m+[m[31m-[m
+ .../saie/models/assessment_goal.dart               |    2 [32m+[m[31m-[m
+ lib/{features => }/saie/models/career.dart         |    2 [32m+[m[31m-[m
+ lib/{features => }/saie/models/confidence.dart     |    4 [32m+[m[31m-[m
+ .../saie/models/conversation_message.dart          |    2 [32m+[m[31m-[m
+ .../saie/models/conversation_state.dart            |   14 [32m+[m[31m-[m
+ lib/{features => }/saie/models/evidence.dart       |    2 [32m+[m[31m-[m
+ lib/{features => }/saie/models/major.dart          |    2 [32m+[m[31m-[m
+ lib/{features => }/saie/models/models.dart         |    2 [32m+[m[31m-[m
+ lib/{features => }/saie/models/question.dart       |    2 [32m+[m[31m-[m
+ lib/{features => }/saie/models/recommendation.dart |    6 [32m+[m[31m-[m
+ lib/{features => }/saie/models/skill.dart          |    0
+ .../saie/models/student_cognitive_profile.dart     |    4 [32m+[m[31m-[m
+ .../saie/models/student_digital_twin.dart          |    4 [32m+[m[31m-[m
+ .../saie/models/student_profile.dart               |    0
+ .../saie/presentation/pages/ai_advisor_page.dart   |   28 [32m+[m[31m-[m
+ .../pages/career_job_assessments_page.dart         |   16 [32m+[m[31m-[m
+ .../pages/graduate_assessment_page.dart            |   16 [32m+[m[31m-[m
+ .../presentation/pages/riasec_assessment_page.dart |   12 [32m+[m[31m-[m
+ .../presentation/pages/role_selection_page.dart    |   34 [32m+[m[31m-[m
+ .../saie/presentation/providers/ai_provider.dart   |    4 [32m+[m[31m-[m
+ .../presentation/viewmodels/advisor_ui_state.dart  |    8 [32m+[m[31m-[m
+ .../viewmodels/ai_advisor_viewmodel.dart           |   20 [32m+[m[31m-[m
+ .../widgets/assessment_progress_card.dart          |    2 [32m+[m[31m-[m
+ .../saie/presentation/widgets/chat_message.dart    |    2 [32m+[m[31m-[m
+ .../saie/presentation/widgets/confidence_card.dart |    0
+ .../presentation/widgets/conversation_view.dart    |    8 [32m+[m[31m-[m
+ .../saie/presentation/widgets/loading_overlay.dart |    0
+ .../saie/presentation/widgets/message_input.dart   |    0
+ .../presentation/widgets/profile_summary_card.dart |    4 [32m+[m[31m-[m
+ .../presentation/widgets/recommendation_card.dart  |    2 [32m+[m[31m-[m
+ .../saie/presentation/widgets/suggestion_chip.dart |    0
+ .../presentation/widgets/typing_indicator.dart     |    0
+ .../saie/profile/cognitive_dimension.dart          |    0
+ .../saie/profile/learning_style.dart               |    2 [32m+[m[31m-[m
+ lib/{features => }/saie/profile/profile.dart       |    2 [32m+[m[31m-[m
+ .../saie/profile/profile_statistics.dart           |    2 [32m+[m[31m-[m
+ .../saie/profile/student_cognitive_profile.dart    |   22 [32m+[m[31m-[m
+ .../saie/profile/student_evidence.dart             |    0
+ lib/{features => }/saie/profile/student_goal.dart  |    2 [32m+[m[31m-[m
+ .../saie/profile/student_history.dart              |    0
+ .../saie/profile/student_interest.dart             |    2 [32m+[m[31m-[m
+ .../saie/profile/student_personality.dart          |    2 [32m+[m[31m-[m
+ lib/{features => }/saie/profile/student_skill.dart |    2 [32m+[m[31m-[m
+ .../saie/profile/student_snapshot.dart             |   18 [32m+[m[31m-[m
+ .../saie/profile/student_strength.dart             |    2 [32m+[m[31m-[m
+ .../saie/recommendation/recommendation.dart        |    0
+ .../recommendation/recommendation_confidence.dart  |    0
+ .../saie/recommendation/recommendation_engine.dart |   12 [32m+[m[31m-[m
+ .../saie/recommendation/recommendation_export.dart |    6 [32m+[m[31m-[m
+ .../recommendation/recommendation_generator.dart   |   14 [32m+[m[31m-[m
+ .../recommendation/recommendation_history.dart     |    2 [32m+[m[31m-[m
+ .../saie/recommendation/recommendation_ranker.dart |   14 [32m+[m[31m-[m
+ .../saie/recommendation/recommendation_reason.dart |    0
+ .../saie/recommendation/recommendation_report.dart |   10 [32m+[m[31m-[m
+ .../recommendation/recommendation_statistics.dart  |    2 [32m+[m[31m-[m
+ .../recommendation/recommendation_validator.dart   |    8 [32m+[m[31m-[m
+ .../repositories/asset_knowledge_repository.dart   |   16 [32m+[m[31m-[m
+ lib/{features => }/saie/saie.dart                  |    2 [32m+[m[31m-[m
+ lib/{features => }/saie/saie_engine.dart           |   50 [32m+[m[31m-[m
+ lib/{features => }/saie/session_manager.dart       |    4 [32m+[m[31m-[m
+ lib/{features => }/saie/session_snapshot.dart      |   12 [32m+[m[31m-[m
+ lib/{features => }/saie/utils/utils.dart           |    0
+ lib/shared/widgets/main_scaffold.dart              |  227 [31m-[m
+ linux/CMakeLists.txt                               |    4 [32m+[m[31m-[m
+ linux/flutter/generated_plugin_registrant.cc       |   12 [31m-[m
+ linux/flutter/generated_plugins.cmake              |    3 [31m-[m
+ linux/runner/my_application.cc                     |    4 [32m+[m[31m-[m
+ macos/Flutter/GeneratedPluginRegistrant.swift      |   28 [31m-[m
+ macos/Runner.xcodeproj/project.pbxproj             |   18 [32m+[m[31m-[m
+ .../xcshareddata/xcschemes/Runner.xcscheme         |    8 [32m+[m[31m-[m
+ macos/Runner/Configs/AppInfo.xcconfig              |    6 [32m+[m[31m-[m
+ pubspec.lock                                       |  881 [32m+[m[31m--[m
+ pubspec.yaml                                       |  113 [32m+[m[31m-[m
+ scripts/vercel_build.sh                            |   25 [31m-[m
+ stustep-main.7z                                    |  Bin [31m729646[m -> [32m0[m bytes
+ test/admission/certificate_service_test.dart       |  175 [31m-[m
+ test/admission/eligibility_evaluator_test.dart     |  292 [31m-[m
+ test/admission/exam_paper_service_test.dart        |  164 [31m-[m
+ test/admission/housing_service_test.dart           |  171 [31m-[m
+ test/admission/major_matcher_service_test.dart     |  411 [31m-[m
+ test/admission/matcher_scoring_test.dart           |  212 [31m-[m
+ test/e2e_qul_verification.dart                     |  274 [32m+[m
+ test/phase2a_option_evidence_baseline_test.dart    |  361 [32m+[m
+ test/phase2a_profile_demo.dart                     |  226 [32m+[m
+ test/phase2a_semantic_foundation_test.dart         |  624 [32m++[m
+ test/phase2a_semantic_validation_test.dart         |  388 [32m+[m
+ test/rules/.gitignore                              |    3 [31m-[m
+ test/rules/firestore_rules_test.js                 |  372 [31m-[m
+ test/rules/package-lock.json                       | 8365 [31m--------------------[m
+ test/rules/package.json                            |   15 [31m-[m
+ test/scenario_test.dart                            |  317 [32m+[m
+ test/widget_test.dart                              |   72 [32m+[m[31m-[m
+ vercel.json                                        |   41 [31m-[m
+ web/index.html                                     |   32 [32m+[m[31m-[m
+ web/manifest.json                                  |    4 [32m+[m[31m-[m
+ windows/CMakeLists.txt                             |    4 [32m+[m[31m-[m
+ windows/flutter/generated_plugin_registrant.cc     |   21 [31m-[m
+ windows/flutter/generated_plugins.cmake            |    7 [31m-[m
+ windows/runner/Runner.rc                           |   12 [32m+[m[31m-[m
+ windows/runner/main.cpp                            |    2 [32m+[m[31m-[m
+ 376 files changed, 3046 insertions(+), 38856 deletions(-)
